@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Trang Get Key Đơn Giản</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <style>
+        body { font-family: sans-serif; text-align: center; padding: 50px; }
+        .key-box { border: 2px dashed #000; padding: 20px; margin-top: 20px; font-weight: bold; color: red; }
+        button { padding: 10px 20px; cursor: pointer; }
+    </style>
+</head>
+<body>
+    <h2>Hệ Thống Get Key Tự Động</h2>
+    <p>Nhấn nút bên dưới để lấy Key của bạn:</p>
+    <button onclick="generateKey()">Lấy Key Ngay</button>
+    
+    <div id="result" style="display:none;">
+        <div class="key-box" id="keyDisplay"></div>
+        <p>Lưu ý: Key có hiệu lực trong 24h.</p>
+    </div>
+
+    <script>
+        function generateKey() {
+            // Logic tạo key đơn giản dựa trên ngày hiện tại
+            const date = new Date().toLocaleDateString();
+            const secret = "MY_SALT_123"; // Bạn có thể đổi chuỗi này
+            const key = btoa(date + secret).substring(0, 10).toUpperCase();
+            
+            document.getElementById('keyDisplay').innerText = "KEY: " + key;
+            document.getElementById('result').style.display = 'block';
+        }
+    </script>
+</body>
+</html>
+  
